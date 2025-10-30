@@ -106,10 +106,6 @@ def _csm100(node: ast.FunctionDef) -> Iterable[Tuple[int, int, str, type]]:
 def _csm101(
     node: ast.FunctionDef, classname: str
 ) -> Iterable[Tuple[int, int, str, type]]:
-    references_class = any(
-        isinstance(child, ast.Name) and child.id == classname
-        for child in ast.walk(node)
-    )
     if references_class:
         yield _error_tuple(101, node)
 
