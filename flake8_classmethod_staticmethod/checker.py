@@ -127,13 +127,6 @@ def _csm131(node: ast.FunctionDef) -> Iterable[Tuple[int, int, str, type]]:
         calls = [
             child for child in ast.walk(node) if isinstance(child, ast.Call)
         ]
-        for call in calls:
-            if (
-                isinstance(call.func, ast.Name)
-                and call.func.id == "super"
-                and len(call.args) == 0
-            ):
-                return []
 
         yield _error_tuple(131, node)
 
