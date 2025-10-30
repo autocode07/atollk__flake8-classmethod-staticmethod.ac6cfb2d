@@ -100,6 +100,7 @@ def _error_tuple(error_code: int, node: ast.AST) -> Tuple[int, int, str, type]:
 
 
 def _csm100(node: ast.FunctionDef) -> Iterable[Tuple[int, int, str, type]]:
+    """TODO: Implement this function"""
     yield _error_tuple(100, node)
 
 
