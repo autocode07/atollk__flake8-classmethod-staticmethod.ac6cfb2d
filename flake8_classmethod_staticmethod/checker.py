@@ -23,17 +23,6 @@ class Checker:
     def __init__(self, tree: ast.AST):
         self.tree = tree
 
-    @staticmethod
-    def add_options(option_manager: flake8.options.manager.OptionManager):
-        option_manager.add_option(
-            "--select_csm1",
-            type=str,
-            comma_separated_list=True,
-            default=DEFAULT_SELECT,
-            parse_from_config=True,
-            help="Error types to use. Default: %(default)s",
-        )
-
     @classmethod
     def parse_options(
         cls,
