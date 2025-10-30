@@ -52,10 +52,6 @@ class Checker:
                         yield from self._check_function_node(fn_node, classname)
 
     def _check_function_node(self, fn_node: ast.FunctionDef, classname: str):
-        is_staticmethod = any(
-            isinstance(deco, ast.Name) and deco.id == "staticmethod"
-            for deco in fn_node.decorator_list
-        )
         is_classmethod = any(
             isinstance(deco, ast.Name) and deco.id == "classmethod"
             for deco in fn_node.decorator_list
