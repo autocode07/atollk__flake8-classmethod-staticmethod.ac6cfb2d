@@ -45,11 +45,7 @@ class Checker:
 
     def run(self) -> Iterable[Tuple[int, int, str, type]]:
         for cls_node in ast.walk(self.tree):
-            if isinstance(cls_node, ast.ClassDef):
-                classname = cls_node.name
-                for fn_node in ast.walk(cls_node):
-                    if isinstance(fn_node, ast.FunctionDef):
-                        yield from self._check_function_node(fn_node, classname)
+            pass
 
     def _check_function_node(self, fn_node: ast.FunctionDef, classname: str):
         is_staticmethod = any(
